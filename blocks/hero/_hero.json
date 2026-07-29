@@ -24,22 +24,132 @@
           "component": "reference",
           "valueType": "string",
           "name": "image",
-          "label": "Image",
+          "label": "Background Image",
           "multi": false
         },
         {
           "component": "text",
           "valueType": "string",
           "name": "imageAlt",
-          "label": "Alt",
+          "label": "Background Image Alt",
           "value": ""
         },
         {
+          "component": "reference",
+          "valueType": "string",
+          "name": "logos_logo1",
+          "label": "Logo 1",
+          "multi": false
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "logos_logo1Alt",
+          "label": "Logo 1 Alt",
+          "value": ""
+        },
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "logos_logo2",
+          "label": "Logo 2",
+          "multi": false
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "logos_logo2Alt",
+          "label": "Logo 2 Alt",
+          "value": ""
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "content_tag",
+          "label": "Tag"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "content_title",
+          "label": "Title"
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "content_titleType",
+          "label": "Title Type",
+          "value": "h1",
+          "options": [
+            {
+              "name": "h1",
+              "value": "h1"
+            },
+            {
+              "name": "h2",
+              "value": "h2"
+            }
+          ]
+        },
+        {
           "component": "richtext",
-          "name": "text",
-          "value": "",
-          "label": "Text",
-          "valueType": "string"
+          "valueType": "string",
+          "name": "content_description",
+          "label": "Description",
+          "value": ""
+        },
+        {
+          "component": "aem-content",
+          "name": "content_cta1",
+          "label": "Primary CTA Link"
+        },
+        {
+          "component": "text",
+          "name": "content_cta1Text",
+          "label": "Primary CTA Text"
+        },
+        {
+          "component": "text",
+          "name": "content_cta1Title",
+          "label": "Primary CTA Title"
+        },
+        {
+          "component": "aem-content",
+          "name": "content_cta2",
+          "label": "Secondary CTA Link"
+        },
+        {
+          "component": "text",
+          "name": "content_cta2Text",
+          "label": "Secondary CTA Text"
+        },
+        {
+          "component": "text",
+          "name": "content_cta2Title",
+          "label": "Secondary CTA Title"
+        },
+        {
+          "component": "richtext",
+          "valueType": "string",
+          "name": "content_note",
+          "label": "Note",
+          "value": ""
+        },
+        {
+          "component": "multiselect",
+          "valueType": "string",
+          "name": "classes",
+          "label": "Style",
+          "options": [
+            {
+              "name": "Centered",
+              "value": "centered"
+            },
+            {
+              "name": "No Overlay",
+              "value": "no-overlay"
+            }
+          ]
         }
       ]
     }

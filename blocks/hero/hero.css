@@ -5,33 +5,235 @@
 
 .hero {
   position: relative;
-  padding: 40px 24px;
-  min-height: 300px;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 400px;
+  background-color: var(--background-color);
+  color: #333;
 }
 
-.hero h1 {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  color: var(--background-color);
-}
-
-.hero picture {
+/* background image */
+.hero-image {
   position: absolute;
-  z-index: -1;
   inset: 0;
-  object-fit: cover;
-  box-sizing: border-box;
+  z-index: 0;
 }
 
-.hero img {
-  object-fit: cover;
+.hero-image picture,
+.hero-image img {
+  display: block;
   width: 100%;
   height: 100%;
+  object-fit: cover;
+}
+
+/* readability overlay, only rendered when a background image exists */
+.hero:not(.no-overlay) .hero-image ~ .hero-content::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to right, rgb(255 255 255 / 92%) 30%, rgb(255 255 255 / 0%) 75%);
+}
+
+.hero.centered:not(.no-overlay) .hero-image ~ .hero-content::before {
+  background: radial-gradient(ellipse at center, rgb(255 255 255 / 92%) 40%, rgb(255 255 255 / 0%) 80%);
+}
+
+/* logos */
+.hero-logos {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 24px 0;
+}
+
+.hero-logo {
+  height: 24px;
+}
+
+.hero-logo img {
+  height: 100%;
+  width: auto;
+}
+
+.hero-logos-divider {
+  display: inline-block;
+  width: 1px;
+  height: 24px;
+  background-color: #333;
+}
+
+/* content */
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-content-inner {
+  max-width: 620px;
+  padding: 32px 24px;
+}
+
+.hero-tag {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.hero-title {
+  margin: 0 0 8px;
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.hero-description {
+  margin: 0 0 16px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.hero-cta-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0 0 16px;
+  max-width: 100%;
+}
+
+.hero-cta-wrapper {
+  margin: 0;
+  width: 100%;
+  max-width: 364px;
+}
+
+.hero-cta-wrapper a.button:any-link {
+  display: flex;
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 4px;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.hero-cta-wrapper a.button.primary:any-link {
+  border-color: #ffcd00;
+  background-color: #ffcd00;
+  color: #333;
+}
+
+.hero-cta-wrapper a.button.primary:any-link:hover,
+.hero-cta-wrapper a.button.primary:any-link:focus-visible {
+  border-color: #e6b900;
+  background-color: #e6b900;
+  color: #333;
+}
+
+.hero-cta-wrapper a.button.secondary:any-link {
+  border-color: #333;
+  background-color: white;
+  color: #333;
+}
+
+.hero-cta-wrapper a.button.secondary:any-link:hover,
+.hero-cta-wrapper a.button.secondary:any-link:focus-visible {
+  border-color: #333;
+  background-color: #f8f8f8;
+  color: #333;
+}
+
+.hero-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* centered variant */
+.hero.centered .hero-content-inner {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.hero.centered .hero-logos,
+.hero.centered .hero-cta-container {
+  justify-content: center;
+}
+
+@media (width >= 600px) {
+  .hero-content-inner {
+    padding: 40px 32px;
+  }
+
+  .hero-title {
+    font-size: 34px;
+  }
+
+  .hero-cta-container {
+    flex-flow: row wrap;
+    gap: 16px;
+  }
+
+  .hero-cta-wrapper {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+  }
+
+  .hero-cta-wrapper a.button:any-link {
+    white-space: nowrap;
+  }
 }
 
 @media (width >= 900px) {
-  .hero {
-    padding: 40px 32px;
+  .hero-logos {
+    padding: 32px 32px 0;
+  }
+
+  .hero-content-inner {
+    max-width: 700px;
+    padding: 64px 32px 38px;
+  }
+
+  .hero-tag {
+    font-size: 16px;
+  }
+
+  .hero-title {
+    font-size: 40px;
+    line-height: 1.2;
+  }
+
+  .hero-description {
+    font-size: 18px;
+    line-height: 1.44;
+  }
+
+  .hero-cta-wrapper a.button:any-link {
+    padding: 11px 25px;
+    font-size: 18px;
+  }
+
+  .hero.centered .hero-content-inner {
+    max-width: 800px;
+  }
+}
+
+@media (width >= 1200px) {
+  .hero-content-inner {
+    max-width: 760px;
+  }
+
+  .hero.centered .hero-content-inner {
+    max-width: 900px;
   }
 }
